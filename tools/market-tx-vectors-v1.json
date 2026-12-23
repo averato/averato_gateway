@@ -1,0 +1,365 @@
+{
+ "format": "averato-market-tx-vectors/1",
+ "warning": "TEST-ONLY keys from public seeds; made-up contract ids. Never use them.",
+ "network_id": "ae_dev",
+ "sign_bytes_rule": "UTF-8(network_id) || BLAKE2b-256(the RLP of the transaction, i.e. decode(tx_…))",
+ "keys_from_seeds": "Ed25519 seed = SHA-256(\"apm market tx fixture|<label>\"); labels: agent chain key, seller, relay",
+ "agent_account": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+ "seller_account": "ak_23RoEkc1EudU4wyscXJ2s1v3ZT23REjAxpSruUkQvBEmz9LBm8",
+ "relay_account": "ak_pzM3irqC1RTDuggLBK1LzGNbmsg4SbX8VE5FYdxCkC8ZDGbcb",
+ "pinned": {
+  "market_escrow": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+  "aver_token": "ct_jUKLcTLUb9MSrmtWYpTVu4mguHJs86SHrrHDi1JVoMJkCAX8x"
+ },
+ "deal": {
+  "ref": "0123456789abcdef0123456789abcdef",
+  "price": "7500000",
+  "fee": "375000",
+  "lock_ms": "1209600000"
+ },
+ "checks": [
+  "caller is the agent's own account",
+  "contract is the pinned MarketEscrow, or the pinned AverToken for pay",
+  "amount is 0",
+  "the function is the step's; the arguments are the deal's (ref, accounts, price, fee, lock_ms, outcome)",
+  "sign_bytes recomputed from tx and the pinned network_id"
+ ],
+ "sign": [
+  {
+   "step": "open",
+   "tx": "tx_+N8rAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoBoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKALiEKxGKG2pMa4EwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZp8AoIk1RyTT2qzmakrnGTvNDbQ5FBHohXLSKfZGWlayKM6ir4IAAQEbnwCgbPbZYqZKSCWzpPZzoFhmcfE83//u4bZB5qeNUIV0HkBvg3JwoG+DBbiYb4RIGQfAhLuMSw==",
+   "sign_bytes": "61655f6465762e3da42b28a0500a6f05cc8f0c9767864dce474a0092ba28fc825b2f58b8a1e5",
+   "signature": "cd7437a61235bfba245778c99057aa2d24dba433c3246011f352816a8dcb7093e50d0635ee706c4c333e856859c63c4cec27908ae739cefc45387ccdfbb7dd04",
+   "signed_tx": "tx_+QEpCwH4QrhAzXQ3phI1v7okV3jJkFeqLSTbpDPDJGAR81KBao3LcJPlDQY17nBsTDM+hWhZxjxM7CeQiuc5zvxFOHzN+7fdBLjh+N8rAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoBoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKALiEKxGKG2pMa4EwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZp8AoIk1RyTT2qzmakrnGTvNDbQ5FBHohXLSKfZGWlayKM6ir4IAAQEbnwCgbPbZYqZKSCWzpPZzoFhmcfE83//u4bZB5qeNUIV0HkBvg3JwoG+DBbiYb4RIGQfAV+vq+w==",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 1,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "open",
+    "args": {
+     "functionId": "8a1b6a4c",
+     "args": [
+      "0123456789abcdef0123456789abcdef",
+      "ak_23RoEkc1EudU4wyscXJ2s1v3ZT23REjAxpSruUkQvBEmz9LBm8",
+      "ak_pzM3irqC1RTDuggLBK1LzGNbmsg4SbX8VE5FYdxCkC8ZDGbcb",
+      "7500000",
+      "375000",
+      "1209600000"
+     ]
+    }
+   }
+  },
+  {
+   "step": "pay",
+   "tx": "tx_+KsrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoCoQVgb37e5+IRBBNmkKdpdQK81/FLhGVGPbbE64H6yyVcHgOGteYg9IAAAACCw1CEO5rKALhQKxFT4o8SO58CoNDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3Hb4NycKCBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWaqBwgM",
+   "sign_bytes": "61655f6465764aa44934400a44ddc2cf54e3adba56d52ad6d05b83cfec65a482824d481e79cb",
+   "signature": "65590c35e18ff4070b5c8bbe577aa87d19d7c1c785697b3244757015c2cc271ea00669282d102381fb07082302d786dead15f7d6087bc7b77814408c8abf0f01",
+   "signed_tx": "tx_+PULAfhCuEBlWQw14Y/0Bwtci75Xeqh9GdfBx4VpezJEdXAVwswnHqAGaSgtECOB+wcIIwLXht6tFffWCHvHt3gUQIyKvw8BuK34qysBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgKhBWBvft7n4hEEE2aQp2l1ArzX8UuEZUY9tsTrgfrLJVweA4a15iD0gAAAAILDUIQ7msoAuFArEVPijxI7nwKg0MciEB770KOeq6ElxkLxLToYdpTuIpDFoiOtINaIfcdvg3JwoIEwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZiB/1H4=",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_jUKLcTLUb9MSrmtWYpTVu4mguHJs86SHrrHDi1JVoMJkCAX8x",
+    "nonce": 2,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "transfer_call",
+    "args": {
+     "functionId": "53e28f12",
+     "args": [
+      "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+      "7500000",
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  },
+  {
+   "step": "approve",
+   "tx": "tx_+IorAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoDoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKALArEWgSZqArgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmHXJlbGVhc2U87H33",
+   "sign_bytes": "61655f6465768144f0423aa178944738690585d9cc73bd58367fbcf53821492d873d3282e4e4",
+   "signature": "363f106bf8232b83ff1f2b6c58e72a637a9054c7757ef27eba1e10d27e355fe2f665577f80c314fb02d69aa759c2420e21a64199e513a83f5de4cb5fe6b4930d",
+   "signed_tx": "tx_+NQLAfhCuEA2PxBr+CMrg/8fK2xY5ypjepBUx3V+8n66HhDSfjVf4vZlV3+AwxT7Ataap1nCQg4hpkGZ5ROoP13ky1/mtJMNuIz4iisBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgOhBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoAsCsRaBJmoCuBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYdcmVsZWFzZUGU1v8=",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 3,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "approve",
+    "args": {
+     "functionId": "681266a0",
+     "args": [
+      "0123456789abcdef0123456789abcdef",
+      "release"
+     ]
+    }
+   }
+  },
+  {
+   "step": "dispute",
+   "tx": "tx_+IIrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoEoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKAKgrEYpxiCIbgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmeyE6IA==",
+   "sign_bytes": "61655f646576effe4043a7cbfcd2f94da91bd0330f60f29938b9211c6e81321629172a52852e",
+   "signature": "0071ae5d2edbb987fd3c93468384f660399b0d994002e53891c68f04e3cc450e6de6d58b563ac9f3ced06d4c06982b69ef1539224002020e16157b5501dd5b01",
+   "signed_tx": "tx_+MwLAfhCuEAAca5dLtu5h/08k0aDhPZgOZsNmUAC5TiRxo8E48xFDm3m1YtWOsnzztBtTAaYK2nvFTkiQAICDhYVe1UB3VsBuIT4gisBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgShBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoAqCsRinGIIhuBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWaCjlO+",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 4,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "dispute",
+    "args": {
+     "functionId": "8a718822",
+     "args": [
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  },
+  {
+   "step": "settle",
+   "tx": "tx_+IIrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoFoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKAKgrEWwzciIbgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmOZPw9Q==",
+   "sign_bytes": "61655f646576dbb2befdf166dc8e338dcb0c6b247bfab81b73e0cadfbe1e51f217eded8d8c99",
+   "signature": "5467aa9c7c9993215be5e102f56b1c266e120b5339e8dca483c6718b338a739d5dd206bc95fa8a2aa712a6cfcc2f31ffb78668e18997f475639b7a47c4129c0b",
+   "signed_tx": "tx_+MwLAfhCuEBUZ6qcfJmTIVvl4QL1axwmbhILUzno3KSDxnGLM4pznV3SBryV+ooqpxKmz8wvMf+3hmjhiZf0dWObekfEEpwLuIT4gisBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgWhBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoAqCsRbDNyIhuBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYE09hG",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 5,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "settle",
+    "args": {
+     "functionId": "6c337222",
+     "args": [
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  },
+  {
+   "step": "cancel",
+   "tx": "tx_+IIrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoGoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKAKgrEZeW6acbgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVm6mffAg==",
+   "sign_bytes": "61655f6465760ac9eece8f3aae29c105b5f40a8c1c60c2b117fec4e7ac8790c49bdcf4ff1df0",
+   "signature": "71c3f1f89717bf4536fec2899bccdfe6cecd3ccd590834dbf892d47f373ff2dfdcb9a05e3c28015d4f47209678997144bd76c8d7b3f40fe550d8867c77dae203",
+   "signed_tx": "tx_+MwLAfhCuEBxw/H4lxe/RTb+wombzN/mzs08zVkINNv4ktR/Nz/y39y5oF48KAFdT0cglniZcUS9dsjXs/QP5VDYhnx32uIDuIT4gisBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgahBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoAqCsRl5bppxuBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWafJTBA",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 6,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "cancel",
+    "args": {
+     "functionId": "9796e9a7",
+     "args": [
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  }
+ ],
+ "refuse": [
+  {
+   "why": "pays a contract other than the pinned MarketEscrow",
+   "asked": {
+    "step": "pay",
+    "ref": "0123456789abcdef0123456789abcdef",
+    "amount": "7500000"
+   },
+   "tx": "tx_+KsrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoCoQVgb37e5+IRBBNmkKdpdQK81/FLhGVGPbbE64H6yyVcHgOGteYg9IAAAACCw1CEO5rKALhQKxFT4o8SO58CoNXYze8Rl3cyr3IbOcirNT+vXYoHFlpKfK3yegTngBxEb4NycKCBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWaeeykw",
+   "sign_bytes": "61655f64657669f9e50098bb9aad8cc6fb3956cdc2b1d484f5c2da316986786b2081c626e27a",
+   "signature": "61033d9cc47e988bb295d247014bb805a99e8b9d8f9e0c851782edb441ac6a3615af741997f98aa276d244af7e158552558b9f0c0e102c8830db25924be9690e",
+   "signed_tx": "tx_+PULAfhCuEBhAz2cxH6Yi7KV0kcBS7gFqZ6LnY+eDIUXgu20QaxqNhWvdBmX+YqidtJEr34VhVJVi58MDhAsiDDbJZJL6WkOuK34qysBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgKhBWBvft7n4hEEE2aQp2l1ArzX8UuEZUY9tsTrgfrLJVweA4a15iD0gAAAAILDUIQ7msoAuFArEVPijxI7nwKg1djN7xGXdzKvchs5yKs1P69digcWWkp8rfJ6BOeAHERvg3JwoIEwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZlPcQt8=",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_jUKLcTLUb9MSrmtWYpTVu4mguHJs86SHrrHDi1JVoMJkCAX8x",
+    "nonce": 2,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "transfer_call",
+    "args": {
+     "functionId": "53e28f12",
+     "args": [
+      "ct_2dBS3kJatYcsptDfyngpGGpwFtpfTyMgqTohe7Ybu35praVDFD",
+      "7500000",
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  },
+  {
+   "why": "a plain transfer to someone, not the step asked for",
+   "asked": {
+    "step": "pay",
+    "ref": "0123456789abcdef0123456789abcdef",
+    "amount": "7500000"
+   },
+   "tx": "tx_+KsrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoCoQVgb37e5+IRBBNmkKdpdQK81/FLhGVGPbbE64H6yyVcHgOGteYg9IAAAACCw1CEO5rKALhQKxGEoV2hO58AoIk1RyTT2qzmakrnGTvNDbQ5FBHohXLSKfZGWlayKM6ib4NycKCBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWaXrLoN",
+   "sign_bytes": "61655f646576d04a0088a3a9935e5d96e9de8ac233df4eaf6c8fc683b19b2e2e0a99e3afa94d",
+   "signature": "dc4db4a676d94330c7ab9ad362d6d45769b9930633df23799a02b81cddcbce48e5e74d294f7270efdacac59b7c4e09b2e8af217e17a0eee6de8eda4641623208",
+   "signed_tx": "tx_+PULAfhCuEDcTbSmdtlDMMermtNi1tRXabmTBjPfI3maArgc3cvOSOXnTSlPcnDv2srFm3xOCbLoryF+F6Du5t6O2kZBYjIIuK34qysBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgKhBWBvft7n4hEEE2aQp2l1ArzX8UuEZUY9tsTrgfrLJVweA4a15iD0gAAAAILDUIQ7msoAuFArEYShXaE7nwCgiTVHJNParOZqSucZO80NtDkUEeiFctIp9kZaVrIozqJvg3JwoIEwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZj9QiMw=",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_jUKLcTLUb9MSrmtWYpTVu4mguHJs86SHrrHDi1JVoMJkCAX8x",
+    "nonce": 2,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "transfer",
+    "args": {
+     "functionId": "84a15da1",
+     "args": [
+      "ak_23RoEkc1EudU4wyscXJ2s1v3ZT23REjAxpSruUkQvBEmz9LBm8",
+      "7500000",
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  },
+  {
+   "why": "approves refund where the agent asked to release",
+   "asked": {
+    "step": "approve",
+    "ref": "0123456789abcdef0123456789abcdef",
+    "outcome": "release"
+   },
+   "tx": "tx_+IkrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoDoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKAK8rEWgSZqArgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmGXJlZnVuZIHoQeo=",
+   "sign_bytes": "61655f64657699b8e216ab87bcce79d1102753475fb068ae8b6f1b85889f47281d6f041393b0",
+   "signature": "8fddf8e468bd0b6fcfa9d8a8d1a0fbdc944fd5fb19df865c88c3081efbbaf5354b98ee2dd799564ccfc9f43674609251da51fabc09a324e93c8ffbd04519b90e",
+   "signed_tx": "tx_+NMLAfhCuECP3fjkaL0Lb8+p2KjRoPvclE/V+xnfhlyIwwge+7r1NUuY7i3XmVZMz8n0NnRgklHaUfq8CaMk6TyP+9BFGbkOuIv4iSsBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgOhBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoArysRaBJmoCuBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYZcmVmdW5k6xZBVg==",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 3,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "approve",
+    "args": {
+     "functionId": "681266a0",
+     "args": [
+      "0123456789abcdef0123456789abcdef",
+      "refund"
+     ]
+    }
+   }
+  },
+  {
+   "why": "another deal's ref",
+   "asked": {
+    "step": "dispute",
+    "ref": "0123456789abcdef0123456789abcdef"
+   },
+   "tx": "tx_+IIrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoEoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKAKgrEYpxiCIbgWZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmSt9tzw==",
+   "sign_bytes": "61655f6465760d0c43e7dc86815c4496686c5670fe58dad74473c720528376ab0152699b73c7",
+   "signature": "d8614fa5ec3e0360393d70c725f18463501d31b1f546d6507e5bbbe0912ab04151d118ca29ecec379e59d58b1ecbd6007d46143912635136196f4cd083fe2707",
+   "signed_tx": "tx_+MwLAfhCuEDYYU+l7D4DYDk9cMcl8YRjUB0xsfVG1lB+W7vgkSqwQVHRGMop7Ow3nlnVix7L1gB9RhQ5EmNRNhlvTNCD/icHuIT4gisBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgShBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoAqCsRinGIIhuBZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmaw8jNT",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 4,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "dispute",
+    "args": {
+     "functionId": "8a718822",
+     "args": [
+      "ffffffffffffffffffffffffffffffff"
+     ]
+    }
+   }
+  },
+  {
+   "why": "pays more than the deal's price",
+   "asked": {
+    "step": "pay",
+    "ref": "0123456789abcdef0123456789abcdef",
+    "amount": "7500000"
+   },
+   "tx": "tx_+KwrAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoCoQVgb37e5+IRBBNmkKdpdQK81/FLhGVGPbbE64H6yyVcHgOGteYg9IAAAACCw1CEO5rKALhRKxFT4o8SO58CoNDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3Hb4QEeGiAgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmabvvxw==",
+   "sign_bytes": "61655f646576cd156f5be0f710c08442be316b90def900e8e52f1231e851af1252fdda680433",
+   "signature": "e23a68a312bc97c0e51425d90255dfaef2a6248fd0d6b3d09cbd1bc258659f0326f23c05faf0e51f9b969b0ba28f5154ab6cedca74fdbf0d6c35c65bffea1e06",
+   "signed_tx": "tx_+PYLAfhCuEDiOmijEryXwOUUJdkCVd+u8qYkj9DWs9CcvRvCWGWfAybyPAX68OUfm5abC6KPUVSrbO3KdP2/DWw1xlv/6h4GuK74rCsBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgKhBWBvft7n4hEEE2aQp2l1ArzX8UuEZUY9tsTrgfrLJVweA4a15iD0gAAAAILDUIQ7msoAuFErEVPijxI7nwKg0MciEB770KOeq6ElxkLxLToYdpTuIpDFoiOtINaIfcdvhAR4aICBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWbUJreR",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_jUKLcTLUb9MSrmtWYpTVu4mguHJs86SHrrHDi1JVoMJkCAX8x",
+    "nonce": 2,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "transfer_call",
+    "args": {
+     "functionId": "53e28f12",
+     "args": [
+      "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+      "75000000",
+      "0123456789abcdef0123456789abcdef"
+     ]
+    }
+   }
+  },
+  {
+   "step": "approve",
+   "tx": "tx_+IorAaEBzyUj1QI+j5wgn0nF49eNmvggWodnaii1RxqgOL1TQkoDoQXQxyIQHvvQo56roSXGQvEtOhh2lO4ikMWiI60g1oh9xwOGteYg9IAAAACCw1CEO5rKALArEWgSZqArgTAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmHXJlbGVhc2U87H33",
+   "sign_bytes": "61655f6d61696e6e65748144f0423aa178944738690585d9cc73bd58367fbcf53821492d873d3282e4e4",
+   "signature": "363f106bf8232b83ff1f2b6c58e72a637a9054c7757ef27eba1e10d27e355fe2f665577f80c314fb02d69aa759c2420e21a64199e513a83f5de4cb5fe6b4930d",
+   "signed_tx": "tx_+NQLAfhCuEA2PxBr+CMrg/8fK2xY5ypjepBUx3V+8n66HhDSfjVf4vZlV3+AwxT7Ataap1nCQg4hpkGZ5ROoP13ky1/mtJMNuIz4iisBoQHPJSPVAj6PnCCfScXj142a+CBah2dqKLVHGqA4vVNCSgOhBdDHIhAe+9CjnquhJcZC8S06GHaU7iKQxaIjrSDWiH3HA4a15iD0gAAAAILDUIQ7msoAsCsRaBJmoCuBMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYdcmVsZWFzZUGU1v8=",
+   "decoded": {
+    "caller": "ak_2aEF6T7zt2wmioL9Qk3Q62qHFvxrEgc13LcWvw51B1ND1BUHQt",
+    "contract": "ct_2awx7rdcuTisJVLC649gvNDU8mViQm7TxrtYRmVq8knHXXNifi",
+    "nonce": 3,
+    "amount": "0",
+    "fee": "200000000000000",
+    "gas_limit": 50000,
+    "gas_price": "1000000000",
+    "abi_version": 3,
+    "function": "approve",
+    "args": {
+     "functionId": "681266a0",
+     "args": [
+      "0123456789abcdef0123456789abcdef",
+      "release"
+     ]
+    }
+   },
+   "why": "sign_bytes for another network (ae_mainnet)",
+   "asked": {
+    "step": "approve",
+    "ref": "0123456789abcdef0123456789abcdef",
+    "outcome": "release"
+   }
+  }
+ ]
+}

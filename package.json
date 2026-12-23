@@ -1,0 +1,15 @@
+{
+  "name": "aver-gateway",
+  "private": true,
+  "type": "module",
+  "description": "Averato Chain for the Averato Ledger service: accounts, energy readings, wallet-signed operations, finality (docs/AVERATO_LEDGER_SPEC.md §4-§6, §10)",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "deploy": "node src/deploy.mjs",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "@aeternity/aepp-sdk": "15.0.1",
+    "ethers": "^6.17.0"
+  }
+}

@@ -1,0 +1,41 @@
+# CI for averato_gateway (github.com/averato/averato_gateway): build and tests, no private data, licence files.
+name: ci
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/checkout@v4
+        with: { repository: averato/averato_contracts, path: contracts-repo }
+      - name: devnet (an æternity node in development mode and a Sophia compiler, in Docker)
+        working-directory: contracts-repo/tests
+        run: npm ci && node devnet.mjs start
+      - name: the contracts' sources
+        run: cp -r contracts-repo/contracts ./contracts
+      - name: tests
+        env: { AVER_DEVNET_KEYS: contracts-repo/tests/.devnet/keys.json }
+        run: npm ci && npm test
+  private-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: no private data
+        run: |
+          # Keys, tokens, internal addresses, local paths, phone numbers, personal e-mail (the same checks as the export).
+          ! grep -rInE --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=tools \
+            -e 'BEGIN [A-Z ]*PRIVATE KEY' -e 'eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{10,}\.' -e '\bav[ks]_[0-9a-f]{40,}' \
+            -e '\b10\.(55|231)\.[0-9]{1,3}\.[0-9]{1,3}\b' -e '/home/(aeternity/)?[a-z][a-z0-9_-]*/' -e '/tmp/clau[d]e-' \
+            -e '(\+359|00359)[ -]?8[789][ -]?[0-9]{3}[ -]?[0-9]{4}' \
+            -e '@(gmail|yahoo|abv|outlook|hotmail|icloud)\.' . | grep -v '/home/aeternity/'
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: licence files present
+        run: for f in LICENSE NOTICE THIRD_PARTY_LICENSES.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md README.md; do test -f "$f" || { echo "missing $f"; exit 1; }; done
+      - name: Apache-2.0
+        run: grep -q 'Apache License' LICENSE && grep -q 'Version 2.0, January 2004' LICENSE
