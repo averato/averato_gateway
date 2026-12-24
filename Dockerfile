@@ -4,7 +4,7 @@
 # The deployment, the system keys and the keystore come from a mounted folder (GATEWAY_DEPLOYMENT, GATEWAY_SYSTEM_KEYS,
 # GATEWAY_KEYSTORE); keys are never part of the image.
 FROM node:22-slim
-ARG CONTRACTS_REF=3b79c3874503d851e48a9e708192c113aec4bb0c
+ARG CONTRACTS_REF=53b9621a9cecf4af2b0bf381582f02ce4f10cb8f
 WORKDIR /app/gateway
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund --ignore-scripts

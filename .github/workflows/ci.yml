@@ -28,7 +28,7 @@ jobs:
           # Keys, tokens, internal addresses, local paths, phone numbers, personal e-mail (the same checks as the export).
           ! grep -rInE --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=tools \
             -e 'BEGIN [A-Z ]*PRIVATE KEY' -e 'eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{10,}\.' -e '\bav[ks]_[0-9a-f]{40,}' \
-            -e '\b10\.(55|231)\.[0-9]{1,3}\.[0-9]{1,3}\b' -e '/home/(aeternity/)?[a-z][a-z0-9_-]*/' -e '/tmp/clau[d]e-' \
+            -e '\b10\.(55|231)\.([0-9]{1,3}|x)\.([0-9]{1,3}|x)\b' -e '/home/(aeternity/)?[a-z][a-z0-9_-]*/' -e '/tmp/clau[d]e-' \
             -e '(\+359|00359)[ -]?8[789][ -]?[0-9]{3}[ -]?[0-9]{4}' \
             -e '@(gmail|yahoo|abv|outlook|hotmail|icloud)\.' . | grep -v '/home/aeternity/'
   licences:

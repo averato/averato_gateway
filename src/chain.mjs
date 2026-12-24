@@ -477,10 +477,12 @@ export async function openChain(cfg) {
       return { payer, id, state: b.state, total: String(b.total), items: b.items.map(([a, x]) => ({ account: a, amount: String(x) })) }
     },
     async consumerFlags(a) {
-      const [k, b, r, h, l] = await Promise.all([energy.consumer(a), energy.blocked(a), energy.restricted(a), energy.household(a),
-                                                 energy.line(a).then((x) => x.decodedResult ?? null).catch(() => null)])
+      const [k, b, r, h, l, o] = await Promise.all([energy.consumer(a), energy.blocked(a), energy.restricted(a), energy.household(a),
+                                                    energy.line(a).then((x) => x.decodedResult ?? null).catch(() => null),
+                                                    energy.overdue_of(a).then((x) => String(x.decodedResult)).catch(() => null)])
+      // overdue: what it owes from earlier cycles, by the contract's own rule (null: an older contract without overdue_of)
       return { account: a, consumer: plain(k.decodedResult ?? null), blocked: b.decodedResult, restricted: r.decodedResult,
-               household: h.decodedResult, line: plain(l) }     // line: { kind, limit, drawn } or null (older contracts: none)
+               household: h.decodedResult, line: plain(l), overdue: o }     // line: { kind, limit, drawn } or null (older contracts: none)
     },
     // The Agent Ring, light reads: an agent's record (one call); a principal's ceiling and what it has bridged in (two, together).
     async ringAgent(a) { return { account: a, agent: plain((await needAt().agent(a)).decodedResult ?? null) } },
@@ -516,7 +518,7 @@ export async function openChain(cfg) {
         limits: plain(opt(await token.limits_of(a))),
         producer: plain(opt(await energy.producer(a))),
         consumer: plain(consumer),
-        // C8: a household is never blocked (its supply is not stopped); restricted = no new credit or issuance
+        // C8: a household is never blocked (its supply is not stopped); restricted = no new credit and no bridging
         blocked, restricted, household,
         // the Agent Ring: AT held, and as a principal its ceiling and what it has bridged in (null without AgentToken)
         ...ring,
